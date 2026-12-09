@@ -1,0 +1,1156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>counting with 1s and 0s</title>
+
+    <style>
+        body {
+            background: #fdfcf7;
+            color: #222;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 15px;
+            font-family: Georgia, serif;
+            font-size: 19px;
+            line-height: 1.6;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 18px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        table {
+            margin: 25px auto;
+            text-align: center;
+        }
+
+        td {
+            padding: 4px;
+        }
+
+        td button {
+            width: 42px;
+            height: 45px;
+            font-size: 23px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 45px 0;
+        }
+
+        input {
+            font-family: inherit;
+            font-size: 18px;
+            padding: 7px;
+            max-width: 90%;
+        }
+
+        .middle {
+            text-align: center;
+        }
+
+        .small {
+            font-size: 15px;
+            color: #777;
+        }
+
+        .good {
+            color: #347023;
+        }
+
+        pre {
+            background: #eee;
+            padding: 15px;
+            font-size: 16px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>counting with 1s and 0s</h1>
+
+<p><i>a little experiment with binary</i></p>
+
+<p>
+    Think of a number. Any number.
+</p>
+
+<p>
+    You probably used some combination of the digits
+    0 to 9 to write it down. But what if you were only
+    allowed to use 0 and 1?
+</p>
+
+<p>
+    That is basically how computers store numbers.
+    It sounds quite limiting, but it turns out you
+    can represent any whole number using just those two digits.
+</p>
+
+<hr>
+
+<h2>1. four light switches</h2>
+
+<p>
+    Imagine you have four light switches.
+    Each switch can either be off (0) or on (1).
+</p>
+
+<p>
+    There is one catch. Each switch is worth a different
+    number.
+</p>
+
+<p>Try clicking them.</p>
+
+<table>
+    <tr>
+        <td>8</td>
+        <td>4</td>
+        <td>2</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><button onclick="flip(this, 8)">0</button></td>
+        <td><button onclick="flip(this, 4)">0</button></td>
+        <td><button onclick="flip(this, 2)">0</button></td>
+        <td><button onclick="flip(this, 1)">0</button></td>
+    </tr>
+</table>
+
+<div class="middle">
+    <p>Your number: <b id="number">0</b></p>
+</div>
+
+<p>
+    Every time you turn a switch on, its value gets
+    added to the total. Turning it off subtracts its value.
+</p>
+
+<p>
+    For example, if you turn on 8 and 2, you get 10.
+    The binary number would be 1010.
+</p>
+
+<h3>can you make 11?</h3>
+
+<p>
+    There is no switch worth 11. You'll need to combine
+    a few of them. Use the switches above.
+</p>
+
+<p id="answer" class="good"></p>
+
+<hr>
+
+<h2>2. counting differently</h2>
+
+<p>
+    When we count normally, we eventually run out of
+    digits. After 9, we write 10.
+</p>
+
+<p>
+    Binary has the same problem, except it runs out
+    of digits much sooner.
+</p>
+
+<p>
+    After 0 comes 1. After 1 comes 10.
+</p>
+
+<p>Try counting below.</p>
+
+<div class="middle">
+
+    <h1 id="countBinary">0000</h1>
+
+    <p>Decimal: <b id="countDecimal">0</b></p>
+
+    <button onclick="count(-1)">-1</button>
+    <button onclick="count(1)">+1</button>
+    <button onclick="resetCount()">reset</button>
+
+    <p id="countMessage"></p>
+
+</div>
+
+<p>
+    Notice what happens when you go from 3 to 4,
+    or from 7 to 8.
+</p>
+
+<pre>
+0111 = 7
+1000 = 8
+</pre>
+
+<p>
+    All the smaller digits become zero, and the next
+    digit becomes one. This is called carrying.
+    We do the same thing when adding ordinary numbers.
+</p>
+
+<hr>
+
+<h2>3. running out of space</h2>
+
+<p>
+    Turn on all four switches in the first experiment.
+    The largest number you can make is 15.
+</p>
+
+<p>
+    What if we wanted to store 16?
+</p>
+
+<p>
+    We'd need another switch. Every extra switch
+    doubles the number of possible combinations.
+</p>
+
+<div class="middle">
+
+    <label for="amount">Number of bits:</label>
+
+    <input type="range" id="amount"
+        min="1" max="16" value="4"
+        oninput="changeAmount()">
+
+    <h2 id="bitAmount">4 bits</h2>
+
+    <p id="possibilities">16 possible combinations</p>
+
+    <p>Largest number: <b id="maximum">15</b></p>
+
+</div>
+
+<p>
+    Eight bits make something called a byte.
+    A byte has 256 possible combinations, ranging
+    from 0 to 255 when used to store unsigned numbers.
+</p>
+
+<p>
+    Try finding how many different combinations
+    16 bits can represent.
+</p>
+
+<hr>
+
+<h2>4. your turn</h2>
+
+<p>
+    Let's see if you've got the hang of it.
+    This time you have eight switches instead of four.
+</p>
+
+<p>
+    Make the number shown below. Start with the largest
+    switch that fits, then work your way down.
+</p>
+
+<div class="middle">
+
+    <h2>make <span id="target">19</span></h2>
+
+    <table>
+        <tr>
+            <td>128</td>
+            <td>64</td>
+            <td>32</td>
+            <td>16</td>
+            <td>8</td>
+            <td>4</td>
+            <td>2</td>
+            <td>1</td>
+        </tr>
+        <tr id="game">
+            <td><button onclick="gameFlip(this,128)">0</button></td>
+            <td><button onclick="gameFlip(this,64)">0</button></td>
+            <td><button onclick="gameFlip(this,32)">0</button></td>
+            <td><button onclick="gameFlip(this,16)">0</button></td>
+            <td><button onclick="gameFlip(this,8)">0</button></td>
+            <td><button onclick="gameFlip(this,4)">0</button></td>
+            <td><button onclick="gameFlip(this,2)">0</button></td>
+            <td><button onclick="gameFlip(this,1)">0</button></td>
+        </tr>
+    </table>
+
+    <p>Your number: <b id="gameNumber">0</b></p>
+
+    <button onclick="check()">check</button>
+    <button onclick="giveHint()">hint</button>
+    <button onclick="next()">next number</button>
+
+    <p id="result"></p>
+
+    <p class="small">
+        solved: <span id="score">0</span>
+    </p>
+
+</div>
+
+<hr>
+
+<h2>5. what about letters?</h2>
+
+<p>
+    Numbers are useful, but computers also need to store
+    things like your name and the words you're reading
+    right now.
+</p>
+
+<p>
+    One solution is surprisingly simple.
+    Give every character its own number.
+</p>
+
+<p>
+    A system called ASCII does exactly that.
+</p>
+
+<pre>
+A = 65
+B = 66
+C = 67
+D = 68
+</pre>
+
+<p>
+    And since we already know how to turn numbers
+    into binary, we can do the same with letters.
+</p>
+
+<p>Try typing your name using English letters.</p>
+
+<input type="text" id="word"
+    placeholder="type something..."
+    maxlength="20"
+    oninput="convert()">
+
+<pre id="converted">your binary will appear here</pre>
+
+<p>
+    Each character is represented by its own group
+    of bits. A space is also a character, with the
+    ASCII value 32.
+</p>
+
+<p>
+    Try typing a capital A and a lowercase a.
+    Are their binary numbers the same?
+</p>
+
+<hr>
+
+<h2>6. reading binary</h2>
+
+<p>
+    We've mostly been turning numbers into binary.
+    Let's try going in the opposite direction.
+</p>
+
+<p>
+    Look at each digit and add up the values wherever
+    you see a 1.
+</p>
+
+<pre>
+128  64  32  16  8  4  2  1
+  0   0   1   0  0  1  0  1
+
+32 + 4 + 1 = 37
+</pre>
+
+<div class="middle">
+
+    <h2 id="decodeNumber">00110101</h2>
+
+    <p>What number does this represent?</p>
+
+    <input type="number" id="guess"
+        placeholder="your answer">
+
+    <button onclick="checkDecode()">check</button>
+    <button onclick="newDecode()">new number</button>
+
+    <p id="decodeResult"></p>
+
+</div>
+
+<hr>
+
+<h2>where to go from here</h2>
+
+<p>
+    Binary is really just a different way of writing
+    numbers. What makes computers interesting is what
+    they can do with those numbers.
+</p>
+
+<p>
+    Letters, colours, images and even music can all
+    be represented using bits and interpreted in
+    different ways.
+</p>
+
+<p>
+    Not bad for two digits.
+</p>
+
+<h2>7. adding without using ten digits</h2>
+
+<p>
+    Can we do maths using only 1s and 0s?
+    Of course. We just have slightly different rules.
+</p>
+
+<pre>
+0 + 0 = 0
+0 + 1 = 1
+1 + 0 = 1
+1 + 1 = 10
+</pre>
+
+<p>
+    That last one might look wrong.
+    But 10 in binary represents 2, remember?
+</p>
+
+<p>
+    When two ones are added together, we write a zero
+    and carry a one into the next column.
+</p>
+
+<h3>let's add 3 and 1</h3>
+
+<pre id="additionExample">
+   0011
+ + 0001
+ -------
+</pre>
+
+<div class="middle">
+    <button onclick="additionStep()">next step</button>
+    <button onclick="resetAddition()">start again</button>
+    <p id="additionExplanation">
+        Start from the rightmost column.
+    </p>
+</div>
+
+<p>
+    It's almost exactly like the addition you learnt
+    in primary school, just with fewer digits.
+</p>
+
+<h3>try it yourself</h3>
+
+<div class="middle">
+
+    <pre id="additionQuestion">
+   0011
+ + 0101
+ -------
+    </pre>
+
+    <input id="additionGuess"
+        placeholder="binary answer"
+        maxlength="5">
+
+    <button onclick="checkAddition()">check</button>
+    <button onclick="additionHint()">hint</button>
+    <button onclick="newAddition()">next</button>
+
+    <p id="additionResult"></p>
+
+    <p class="small">
+        questions solved: <span id="additionScore">0</span>
+    </p>
+
+</div>
+
+<hr>
+
+<h2>8. drawing with numbers</h2>
+
+<p>
+    So far, we've used binary to store numbers
+    and letters. But what about pictures?
+</p>
+
+<p>
+    Imagine a tiny image where each square can
+    only be black or white.
+</p>
+
+<p>
+    We can represent a white square using 0
+    and a black square using 1.
+</p>
+
+<p>Go on, draw something.</p>
+
+<div class="middle">
+
+    <div id="drawing" style="
+        display: grid;
+        grid-template-columns: repeat(5, 35px);
+        gap: 2px;
+        width: fit-content;
+        margin: 20px auto;
+    "></div>
+
+    <button onclick="clearDrawing()">clear</button>
+    <button onclick="invertDrawing()">invert</button>
+
+    <pre id="drawingCode"></pre>
+
+</div>
+
+<p>
+    The numbers above are your image.
+    Each row of numbers represents a row of pixels.
+</p>
+
+<p>
+    Press invert. Every 0 becomes a 1,
+    and every 1 becomes a 0.
+    Your picture becomes its opposite.
+</p>
+
+<h3>can you draw this image?</h3>
+
+<p>
+    I've written down an image using binary.
+    Use the squares above to reconstruct it.
+    Don't worry if you can't tell what it is yet.
+</p>
+
+<pre id="pixelQuestion">
+00100
+01110
+11111
+00100
+00100
+</pre>
+
+<div class="middle">
+
+    <button onclick="checkDrawing()">check drawing</button>
+    <button onclick="nextDrawing()">another image</button>
+
+    <p id="drawingResult"></p>
+
+</div>
+
+<h3>why are real pictures so big?</h3>
+
+<p>
+    Our image is only 5 pixels wide and 5 pixels tall.
+    That means it contains 25 pixels.
+</p>
+
+<p>
+    A real image might contain millions of pixels.
+    And unlike our little drawing, each pixel usually
+    needs more than one bit because it has a colour.
+</p>
+
+<p>
+    Change the size of an imaginary square image below.
+</p>
+
+<div class="middle">
+
+    <input type="range" id="imageSize"
+        min="10" max="2000" step="10"
+        value="100" oninput="imageMemory()">
+
+    <h2 id="imageDimensions">100 × 100</h2>
+
+    <p>Number of pixels: <b id="pixelCount">10000</b></p>
+
+    <label>
+        <input type="checkbox" id="colourImage"
+            onchange="imageMemory()">
+        use 24-bit colour
+    </label>
+
+    <p>
+        Uncompressed image data:
+        <b id="memoryAmount">1250 bytes</b>
+    </p>
+
+</div>
+
+<p>
+    This is why image compression is useful.
+    Without it, storing and sending large pictures
+    would require a lot more space.
+</p>
+
+<hr>
+
+<h2>9. a secret message</h2>
+
+<p>
+    Remember ASCII?
+    Every English letter has a number assigned to it.
+</p>
+
+<p>
+    Here are the numbers for the capital letters.
+    You don't need to memorise them.
+</p>
+
+<pre>
+A 65    N 78
+B 66    O 79
+C 67    P 80
+D 68    Q 81
+E 69    R 82
+F 70    S 83
+G 71    T 84
+H 72    U 85
+I 73    V 86
+J 74    W 87
+K 75    X 88
+L 76    Y 89
+M 77    Z 90
+</pre>
+
+<p>
+    For example, 01000001 is 64 + 1,
+    which is 65. Looking at the table,
+    we can see that 65 represents A.
+</p>
+
+<p>
+    Now try decoding the following message.
+    Each group of eight bits is one letter.
+</p>
+
+<div class="middle">
+
+    <pre id="secretCode">01001000 01001001</pre>
+
+    <input id="secretGuess"
+        placeholder="the message">
+
+    <button onclick="checkSecret()">check</button>
+    <button onclick="secretHint()">hint</button>
+    <button onclick="nextSecret()">next</button>
+
+    <p id="secretResult"></p>
+
+</div>
+
+<p>
+    This is encoding, not encryption.
+    Anyone who knows ASCII can read the message.
+    Encryption is a separate process used to
+    prevent other people from reading information.
+</p>
+
+<hr>
+
+<h2>10. what if a bit goes wrong?</h2>
+
+<p>
+    Imagine sending a message to another computer.
+    Somewhere along the way, one of the bits
+    accidentally changes.
+</p>
+
+<p>
+    Suddenly, the number 65 might become 64.
+    How would the receiving computer know
+    that something went wrong?
+</p>
+
+<p>
+    One simple method is called a parity bit.
+    We add an extra bit to make the total
+    number of ones even.
+</p>
+
+<pre>
+1011
+
+There are three ones.
+Three is odd.
+
+Add an extra 1:
+
+10111
+
+Now there are four ones.
+Four is even.
+</pre>
+
+<h3>experiment with parity</h3>
+
+<p>
+    The last switch below is the parity bit.
+    Try changing the switches and making the
+    number of ones even.
+</p>
+
+<table>
+    <tr>
+        <td colspan="4">data</td>
+        <td>parity</td>
+    </tr>
+    <tr id="parityButtons">
+        <td><button onclick="parityFlip(this)">1</button></td>
+        <td><button onclick="parityFlip(this)">0</button></td>
+        <td><button onclick="parityFlip(this)">1</button></td>
+        <td><button onclick="parityFlip(this)">1</button></td>
+        <td><button onclick="parityFlip(this)">1</button></td>
+    </tr>
+</table>
+
+<div class="middle">
+
+    <p>Number of ones: <b id="ones">4</b></p>
+
+    <p id="parityStatus" style="color: green;">
+        Even parity: check passed
+    </p>
+
+    <button onclick="breakBit()">corrupt one bit</button>
+    <button onclick="breakTwoBits()">corrupt two bits</button>
+
+</div>
+
+<p>
+    Try corrupting one bit while the number
+    of ones is even.
+</p>
+
+<p>
+    The number of ones becomes odd.
+    We know something went wrong.
+</p>
+
+<p>
+    Now restore even parity and corrupt two bits.
+    What happens?
+</p>
+
+<p>
+    The check still passes!
+    Parity can detect an odd number of changed bits,
+    but it cannot detect an even number of changes.
+    It also cannot tell us exactly which bit changed.
+</p>
+
+<p>
+    Real computers use more advanced methods
+    to detect and sometimes correct errors.
+</p>
+
+<hr>
+
+<h2>one last question</h2>
+
+<p>
+    Imagine you have a computer with only three bits
+    of memory. Which of these numbers is too large
+    to store as an unsigned binary number?
+</p>
+
+<div class="middle">
+
+    <button onclick="finalAnswer(3)">3</button>
+    <button onclick="finalAnswer(5)">5</button>
+    <button onclick="finalAnswer(7)">7</button>
+    <button onclick="finalAnswer(8)">8</button>
+
+    <p id="finalResult"></p>
+
+</div>
+
+<hr>
+
+<script>
+
+    let step = 0;
+
+    function additionStep() {
+        step++;
+
+        if (step == 1) {
+            document.getElementById("additionExample").innerText =
+                "      1\n   0011\n + 0001\n -------\n      0";
+
+            document.getElementById("additionExplanation").innerText =
+                "1 + 1 is 10 in binary. Write 0 and carry 1.";
+
+        } else if (step == 2) {
+            document.getElementById("additionExample").innerText =
+                "     1\n   0011\n + 0001\n -------\n     00";
+
+            document.getElementById("additionExplanation").innerText =
+                "1 + 0 + the carried 1 gives 10 again.";
+
+        } else if (step == 3) {
+            document.getElementById("additionExample").innerText =
+                "   0011\n + 0001\n -------\n    100";
+
+            document.getElementById("additionExplanation").innerText =
+                "0 + 0 + the carried 1 gives 1.";
+
+        } else {
+            document.getElementById("additionExample").innerText =
+                "   0011\n + 0001\n -------\n   0100";
+
+            document.getElementById("additionExplanation").innerText =
+                "And we're done. 3 + 1 = 4.";
+
+            step = 4;
+        }
+    }
+
+    function resetAddition() {
+        step = 0;
+
+        document.getElementById("additionExample").innerText =
+            "   0011\n + 0001\n -------";
+
+        document.getElementById("additionExplanation").innerText =
+            "Start from the rightmost column.";
+    }
+
+    let firstNumber = 3;
+    let secondNumber = 5;
+    let additionSolved = false;
+    let additions = 0;
+
+    function checkAddition() {
+        let guess = document.getElementById("additionGuess").value;
+        let result = document.getElementById("additionResult");
+
+        if (!/^[01]+$/.test(guess)) {
+            result.innerText = "Remember, only use 1s and 0s.";
+            return;
+        }
+
+        if (parseInt(guess, 2) == firstNumber + secondNumber) {
+            result.innerText = "Correct!";
+            result.style.color = "green";
+
+            if (additionSolved == false) {
+                additions++;
+                additionSolved = true;
+            }
+
+            document.getElementById("additionScore").innerText = additions;
+        } else {
+            result.innerText = "Not quite. Check your carried digits.";
+            result.style.color = "#aa5500";
+        }
+    }
+
+    function additionHint() {
+        document.getElementById("additionResult").innerText =
+            "You're adding " + firstNumber + " and " +
+            secondNumber + " in decimal.";
+    }
+
+    function newAddition() {
+        firstNumber = Math.floor(Math.random() * 15) + 1;
+        secondNumber = Math.floor(Math.random() * 15) + 1;
+        additionSolved = false;
+
+        document.getElementById("additionQuestion").innerText =
+            "   " + firstNumber.toString(2).padStart(4, "0") +
+            "\n + " + secondNumber.toString(2).padStart(4, "0") +
+            "\n -------";
+
+        document.getElementById("additionGuess").value = "";
+        document.getElementById("additionResult").innerText = "";
+    }
+
+    let picture = [];
+
+    for (let i = 0; i < 25; i++) {
+        picture.push(0);
+
+        let square = document.createElement("button");
+
+        square.id = "pixel" + i;
+        square.style.width = "35px";
+        square.style.height = "35px";
+        square.style.background = "white";
+        square.style.border = "1px solid #999";
+        square.style.padding = "0";
+        square.setAttribute("aria-label", "Pixel " + (i + 1));
+
+        square.onclick = function () {
+            if (picture[i] == 0) {
+                picture[i] = 1;
+            } else {
+                picture[i] = 0;
+            }
+
+            updateDrawing();
+        };
+
+        document.getElementById("drawing").appendChild(square);
+    }
+
+    function updateDrawing() {
+        let text = "";
+
+        for (let i = 0; i < 25; i++) {
+            let square = document.getElementById("pixel" + i);
+
+            if (picture[i] == 1) {
+                square.style.background = "#222";
+            } else {
+                square.style.background = "white";
+            }
+
+            text = text + picture[i];
+
+            if ((i + 1) % 5 == 0) {
+                text = text + "\n";
+            }
+        }
+
+        document.getElementById("drawingCode").innerText = text;
+        document.getElementById("drawingResult").innerText = "";
+    }
+
+    function clearDrawing() {
+        for (let i = 0; i < 25; i++) {
+            picture[i] = 0;
+        }
+
+        updateDrawing();
+    }
+
+    function invertDrawing() {
+        for (let i = 0; i < 25; i++) {
+            picture[i] = 1 - picture[i];
+        }
+
+        updateDrawing();
+    }
+
+    let drawings = [
+        "0010001110111110010000100",
+        "0101011111111110111000100",
+        "1111110001100011000111111",
+        "1000110001111111000110001",
+        "1000101010001000101010001"
+    ];
+
+    let drawingIndex = 0;
+
+    function checkDrawing() {
+        if (picture.join("") == drawings[drawingIndex]) {
+            document.getElementById("drawingResult").innerText =
+                "You reconstructed the image!";
+        } else {
+            let wrong = 0;
+
+            for (let i = 0; i < 25; i++) {
+                if (picture[i] != Number(drawings[drawingIndex][i])) {
+                    wrong++;
+                }
+            }
+
+            document.getElementById("drawingResult").innerText =
+                wrong + " pixels don't match yet.";
+        }
+    }
+
+    function nextDrawing() {
+        drawingIndex++;
+
+        if (drawingIndex == drawings.length) {
+            drawingIndex = 0;
+        }
+
+        let text = "";
+
+        for (let i = 0; i < 25; i++) {
+            text = text + drawings[drawingIndex][i];
+
+            if ((i + 1) % 5 == 0) {
+                text = text + "\n";
+            }
+        }
+
+        document.getElementById("pixelQuestion").innerText = text;
+
+        clearDrawing();
+    }
+
+    updateDrawing();
+
+    function imageMemory() {
+        let size = Number(document.getElementById("imageSize").value);
+        let pixels = size * size;
+        let bytes = Math.ceil(pixels / 8);
+
+        if (document.getElementById("colourImage").checked) {
+            bytes = pixels * 3;
+        }
+
+        document.getElementById("imageDimensions").innerText =
+            size + " × " + size;
+
+        document.getElementById("pixelCount").innerText =
+            pixels.toLocaleString();
+
+        document.getElementById("memoryAmount").innerText =
+            bytes.toLocaleString() + " bytes";
+    }
+
+    let messages = ["HI", "CAT", "BITS", "HELLO", "COMPUTER"];
+    let messageIndex = 0;
+    let revealed = 0;
+
+    function checkSecret() {
+        let guess = document.getElementById("secretGuess").value;
+        let result = document.getElementById("secretResult");
+
+        if (guess.trim().toUpperCase() == messages[messageIndex]) {
+            result.innerText = "You decoded it!";
+            result.style.color = "green";
+        } else {
+            result.innerText = "Not quite. Try decoding one letter at a time.";
+            result.style.color = "#aa5500";
+        }
+    }
+
+    function secretHint() {
+        let message = messages[messageIndex];
+
+        if (revealed < message.length) {
+            revealed++;
+        }
+
+        let hint = "";
+
+        for (let i = 0; i < revealed; i++) {
+            hint = hint + message.charCodeAt(i) + " ";
+        }
+
+        document.getElementById("secretResult").innerText =
+            "Decimal values: " + hint;
+    }
+
+    function nextSecret() {
+        messageIndex++;
+        revealed = 0;
+
+        if (messageIndex == messages.length) {
+            messageIndex = 0;
+        }
+
+        let message = messages[messageIndex];
+        let binary = "";
+
+        for (let i = 0; i < message.length; i++) {
+            binary = binary +
+                message.charCodeAt(i).toString(2).padStart(8, "0") +
+                " ";
+        }
+
+        document.getElementById("secretCode").innerText = binary;
+        document.getElementById("secretGuess").value = "";
+        document.getElementById("secretResult").innerText = "";
+    }
+
+    function parityFlip(button) {
+        if (button.innerText == "0") {
+            button.innerText = "1";
+        } else {
+            button.innerText = "0";
+        }
+
+        updateParity();
+    }
+
+    function updateParity() {
+        let buttons = document.querySelectorAll("#parityButtons button");
+        let ones = 0;
+
+        for (let i = 0; i < buttons.length; i++) {
+            if (buttons[i].innerText == "1") {
+                ones++;
+                buttons[i].style.background = "#f3d36a";
+            } else {
+                buttons[i].style.background = "";
+            }
+        }
+
+        document.getElementById("ones").innerText = ones;
+
+        let status = document.getElementById("parityStatus");
+
+        if (ones % 2 == 0) {
+            status.innerText = "Even parity: check passed";
+            status.style.color = "green";
+        } else {
+            status.innerText = "Odd parity: error detected";
+            status.style.color = "#aa3300";
+        }
+    }
+
+    function breakBit() {
+        let buttons = document.querySelectorAll("#parityButtons button");
+        let random = Math.floor(Math.random() * 5);
+
+        parityFlip(buttons[random]);
+    }
+
+    function breakTwoBits() {
+        let buttons = document.querySelectorAll("#parityButtons button");
+
+        let a = Math.floor(Math.random() * 5);
+        let b = Math.floor(Math.random() * 5);
+
+        while (a == b) {
+            b = Math.floor(Math.random() * 5);
+        }
+
+        parityFlip(buttons[a]);
+        parityFlip(buttons[b]);
+    }
+
+    updateParity();
+
+    function finalAnswer(n) {
+        let result = document.getElementById("finalResult");
+
+        if (n == 8) {
+            result.innerText =
+                "Correct! Three bits give 8 combinations, from 0 to 7.";
+
+            result.style.color = "green";
+        } else {
+            result.innerText =
+                "That number fits. Remember to include zero when counting the combinations.";
+
+            result.style.color = "#aa5500";
+        }
+    }
+
+</script>
