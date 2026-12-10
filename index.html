@@ -787,6 +787,136 @@ Four is even.
 
 <script>
 
+let total = 0;
+function flip(button, value) {
+    if (button.innerText == "0") {
+        button.innerText = "1";
+        button.style.background = "#f3d36a";
+        total += value;
+    } else {
+        button.innerText = "0";
+        button.style.background = "";
+        total -= value;
+    }
+    document.getElementById("number").innerText = total;
+    document.getElementById("answer").innerText = total == 11 ? "Yep! 8 + 2 + 1 = 11." : "";
+}
+let counter = 0;
+function count(n) {
+    counter += n;
+    if (counter < 0) counter = 0;
+    let message = "";
+    if (counter > 15) {
+        counter = 0;
+        message = "Oops! We've run out of bits. This is called overflow.";
+    }
+    document.getElementById("countMessage").innerText = message;
+    document.getElementById("countDecimal").innerText = counter;
+    document.getElementById("countBinary").innerText = counter.toString(2).padStart(4, "0");
+}
+function resetCount() {
+    counter = 0;
+    count(0);
+}
+function changeAmount() {
+    let n = Number(document.getElementById("amount").value);
+    document.getElementById("bitAmount").innerText = n + " bits";
+    document.getElementById("possibilities").innerText = 2 ** n + " possible combinations";
+    document.getElementById("maximum").innerText = 2 ** n - 1;
+}
+let gameTotal = 0;
+let target = 19;
+let score = 0;
+let answered = false;
+function gameFlip(button, value) {
+    if (button.innerText == "0") {
+        button.innerText = "1";
+        button.style.background = "#f3d36a";
+        gameTotal += value;
+    } else {
+        button.innerText = "0";
+        button.style.background = "";
+        gameTotal -= value;
+    }
+    document.getElementById("gameNumber").innerText = gameTotal;
+    document.getElementById("result").innerText = "";
+}
+function check() {
+    let result = document.getElementById("result");
+    if (gameTotal == target) {
+        result.innerText = "correct!";
+        result.style.color = "green";
+        if (!answered) {
+            score++;
+            answered = true;
+        }
+        document.getElementById("score").innerText = score;
+    } else {
+        result.innerText = gameTotal < target ? "a bit too small" : "a bit too big";
+        result.style.color = "#aa5500";
+    }
+}
+function giveHint() {
+    let values = [128,64,32,16,8,4,2,1];
+    for (let i = 0; i < values.length; i++) {
+        if (target >= values[i]) {
+            document.getElementById("result").innerText = "Start by turning on " + values[i] + ".";
+            document.getElementById("result").style.color = "#555";
+            break;
+        }
+    }
+}
+function next() {
+    target = Math.floor(Math.random() * 255) + 1;
+    gameTotal = 0;
+    answered = false;
+    document.getElementById("target").innerText = target;
+    document.getElementById("gameNumber").innerText = 0;
+    document.getElementById("result").innerText = "";
+    let buttons = document.querySelectorAll("#game button");
+    for (let i = 0; i < buttons.length; i++) {
+        buttons[i].innerText = "0";
+        buttons[i].style.background = "";
+    }
+}
+function convert() {
+    let word = document.getElementById("word").value;
+    let output = "";
+    for (let i = 0; i < word.length; i++) {
+        let n = word.charCodeAt(i);
+        if (n > 127) {
+            output = "Try using standard ASCII characters.";
+            break;
+        }
+        let letter = word[i] == " " ? "(space)" : word[i];
+        output += letter + " = " + n + " = " + n.toString(2).padStart(8, "0") + "\n";
+    }
+    document.getElementById("converted").innerText = output || "your binary will appear here";
+}
+let decodeAnswer = 53;
+function checkDecode() {
+    let input = document.getElementById("guess");
+    let result = document.getElementById("decodeResult");
+    if (input.value == "") {
+        result.innerText = "enter a number first";
+        result.style.color = "#555";
+    } else if (Number(input.value) == decodeAnswer) {
+        result.innerText = "yep, that's right!";
+        result.style.color = "green";
+    } else {
+        result.innerText = "not quite. add up the active places again.";
+        result.style.color = "#aa5500";
+    }
+}
+function newDecode() {
+    decodeAnswer = Math.floor(Math.random() * 256);
+    document.getElementById("decodeNumber").innerText = decodeAnswer.toString(2).padStart(8, "0");
+    document.getElementById("guess").value = "";
+    document.getElementById("decodeResult").innerText = "";
+}
+
+
+
     let step = 0;
 
     function additionStep() {
@@ -1154,3 +1284,6 @@ Four is even.
     }
 
 </script>
+
+</body>
+</html>
